@@ -99,8 +99,14 @@ const keys = new Set<string>();
 let pressed = 0;
 const LIGHT = 1, HEAVY = 2, SPECIAL = 4, DODGE = 8;
 let camYaw = 0, camHeight = 4.5;
+let paused = false;
+const pauseEl = document.getElementById('pause')!;
+const setPause = (on: boolean) => { paused = on && mode === 'game'; pauseEl.style.display = paused ? 'flex' : 'none'; };
+// Esc com o mouse travado só solta a trava (o navegador engole a tecla): pausa também nesse caso
+document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement) setPause(true); });
 addEventListener('keydown', (e) => {
   keys.add(e.code);
+  if (e.code === 'Escape' || e.code === 'KeyP') setPause(!paused);
   if (mode === 'cutscene' && ['Enter', 'Escape', 'Space'].includes(e.code)) cut?.skip();
   if (mode !== 'game' || e.repeat) return;
   if (e.code === 'KeyJ') pressed |= LIGHT;
@@ -274,7 +280,7 @@ const camTarget = new THREE.Vector3();
 let avgFrame = 1 / 30, nextAdjust = 0;
 const loop = () => {
   const raw = clock.getDelta();
-  const dt = Math.min(raw, 0.05);
+  const dt = paused ? 0 : Math.min(raw, 0.05);
   // Resolução dinâmica: baixa os pixels até ~30 fps, sobe de volta se sobrar folga.
   avgFrame = avgFrame * 0.9 + raw * 0.1;
   if (clock.elapsedTime > nextAdjust) {

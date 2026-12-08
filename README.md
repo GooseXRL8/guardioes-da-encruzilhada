@@ -67,6 +67,7 @@ Cada guardião tem três golpes leves em combo, um pesado, um especial, esquiva,
 | Golpe pesado | `K` ou clique direito |
 | Especial (gasta Axé) | `L` ou `Q` |
 | Esquiva | `Espaço` ou `Shift` |
+| Pausar | `Esc` ou `P` |
 | Pular a abertura | `Enter` |
 
 **No celular:** joystick na esquerda para andar; botões **Leve**, **Pesado**, **Especial** e **Esquiva** na direita; arraste a tela para girar a câmera; toque para pular a abertura.
