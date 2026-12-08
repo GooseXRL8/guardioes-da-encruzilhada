@@ -1,0 +1,8 @@
+node_modules/
+dist/
+core/target/
+src/pkg/
+tools/out/
+tools/pesquisa/
+.claude/
+*.log

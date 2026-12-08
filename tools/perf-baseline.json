@@ -1,0 +1,31 @@
+{
+  "medido": "2026-12-01, bench(i) no vite dev, Browser pane 627x845, pixelRatio 1, melhor de 2 rodadas",
+  "modelos": "geração F0 (19 ossos, 8 a 17 materiais por personagem, sem textura e sem clipes)",
+  "gate": "frameMs de cada herói <= 1.15 x o valor abaixo",
+  "herois": [
+    { "hero": "tranca-ruas", "frameMs": 28.85, "rodadas": [29.01, 28.85], "animMs": 0.103, "calls": 60, "tris": 57376 },
+    { "hero": "marabo", "frameMs": 27.93, "rodadas": [28.12, 27.93], "animMs": 0.107, "calls": 62, "tris": 61916 },
+    { "hero": "ze-pilintra", "frameMs": 27.5, "rodadas": [27.5, 27.65], "animMs": 0.113, "calls": 61, "tris": 60868 },
+    { "hero": "maria-padilha", "frameMs": 27.88, "rodadas": [27.88, 28.13], "animMs": 0.095, "calls": 61, "tris": 57804 },
+    { "hero": "maria-mulambo", "frameMs": 27.99, "rodadas": [28.0, 27.99], "animMs": 0.098, "calls": 70, "tris": 62368 },
+    { "hero": "rosa-caveira", "frameMs": 27.3, "rodadas": [27.3, 28.35], "animMs": 0.103, "calls": 58, "tris": 53864 },
+    { "hero": "cigana", "frameMs": 29.91, "rodadas": [31.55, 29.91], "animMs": 0.113, "calls": 62, "tris": 54070 }
+  ],
+  "size": [627, 845],
+  "ab_f1a": {
+    "medido": "2026-12-01, mesmo código congelado (tools/out/bench-snap, build dev), servido estático; só os GLBs mudam; painel visível, 627x845, melhor de 2",
+    "antes_glb_F0": { "tranca-ruas": 27.17, "marabo": 27.96, "ze-pilintra": 27.07, "maria-padilha": 27.47, "maria-mulambo": 27.51, "rosa-caveira": 26.68, "cigana": 26.99, "calls": "58-70", "extra8": { "frameMs": 32.49, "animMs": 0.112, "calls": 81 } },
+    "novo_glb_F1a_atlas": { "tranca-ruas": 27.49, "marabo": 27.98, "ze-pilintra": 27.39, "maria-padilha": 27.62, "maria-mulambo": 27.19, "rosa-caveira": 26.49, "cigana": 27.18, "calls": "34-36", "extra8": { "frameMs": 32.35, "animMs": 0.118, "calls": 42 } },
+    "conclusao": "atlas + 1 material: +0,3% em média (ruído), metade das draw calls; gate da F1a aprovado sem alavancas"
+  },
+  "g1": {
+    "medido": "2026-12-02, vite dev, painel visível, 627x845, 1 rodada por herói, com 7 agentes da F2 rodando em paralelo (os números podem estar inflados)",
+    "estado": "runtime novo (animate, molas, piscar), heróis ainda com malha legada + clipes provisórios, humano e obsessor finais",
+    "frameMs": { "tranca-ruas": 29.33, "marabo": 29.13, "ze-pilintra": 28.51, "maria-padilha": 29.27, "maria-mulambo": 28.37, "rosa-caveira": 28.77, "cigana": 27.47 },
+    "razao_vs_antes": "1,02 a 1,08 (gate: ≤ 1,15)",
+    "animMs": "0,34 a 0,47 (herói, humano e 5 obsessores com molas)",
+    "extra8": [{ "frameMs": 31.97, "animMs": 0.623 }, { "frameMs": 33.35, "animMs": 0.852 }],
+    "calls": "34-36", "tris": "46-49k (antes 57-63k: obsessor de 4,6k para 2k triângulos)",
+    "conclusao": "gate 1 (frameMs ≤ 1,15x) e gate 2 (animMs com 8 extras ≤ 1,5 ms) aprovados"
+  }
+}
