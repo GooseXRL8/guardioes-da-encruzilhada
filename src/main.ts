@@ -5,6 +5,7 @@ import { buildForest } from './forest';
 import { animate, ENEMY_HEIGHT, flash, heroDoll, humanDoll, instantiate, makeActor, obsessorDoll, preload, type Actor } from './models';
 import { makeCutscene } from './cutscene';
 import { banner, ENEMY, ENEMY_STRIDE, H, P, showHud, subtitle, updateHud } from './hud';
+import { initTouch, isTouch } from './touch';
 
 await init();
 
@@ -118,6 +119,11 @@ canvas.addEventListener('mousedown', (e) => {
   }
   pressed |= e.button === 2 ? HEAVY : LIGHT;
 });
+const stick = initTouch((f) => { if (mode === 'game') pressed |= f; }, (dx, dy) => {
+  camYaw -= dx * 0.006;
+  camHeight = THREE.MathUtils.clamp(camHeight + dy * 0.02, 1.5, 9);
+});
+canvas.addEventListener('pointerdown', () => { if (mode === 'cutscene') cut?.skip(); });
 addEventListener('mousemove', (e) => {
   if (document.pointerLockElement !== canvas) return;
   camYaw -= e.movementX * 0.0035;
@@ -288,12 +294,12 @@ const loop = () => {
       mode = 'game';
       camYaw = 0;
       showHud(true, entity.name);
-      subtitle('WASD move · clique/J golpe · botão direito/K pesado · L especial · Espaço esquiva', 6000);
+      subtitle(isTouch ? 'Joystick move · botões golpeiam · arraste a tela para girar a câmera' : 'WASD move · clique/J golpe · botão direito/K pesado · L especial · Espaço esquiva', 6000);
     }
   }
   if ((mode === 'game' || mode === 'end') && world) {
-    const ix = (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0);
-    const iz = (keys.has('KeyW') ? 1 : 0) - (keys.has('KeyS') ? 1 : 0);
+    const ix = (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0) + stick.x;
+    const iz = (keys.has('KeyW') ? 1 : 0) - (keys.has('KeyS') ? 1 : 0) + stick.z;
     if (keys.has('ArrowLeft')) camYaw += dt * 2;
     if (keys.has('ArrowRight')) camYaw -= dt * 2;
     // frente = da câmera para o jogador; direita = frente × cima

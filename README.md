@@ -10,6 +10,9 @@ Uma alma aflita foge pela mata à noite, perseguida por obsessores. Escolha um g
 ![three.js](https://img.shields.io/badge/three.js-r170-000000?logo=three.js&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-6-646cff?logo=vite&logoColor=white)
 
+### [▶ Jogar no navegador](https://goosexrl8.github.io/guardioes-da-encruzilhada/)
+Funciona no computador e no celular (com a tela deitada).
+
 <img src="docs/img/trilha.jpg" width="800" alt="Maria Padilha protegendo o humano na trilha da floresta">
 
 </div>
@@ -66,6 +69,8 @@ Cada guardião tem três golpes leves em combo, um pesado, um especial, esquiva,
 | Esquiva | `Espaço` ou `Shift` |
 | Pular a abertura | `Enter` |
 
+**No celular:** joystick na esquerda para andar; botões **Leve**, **Pesado**, **Especial** e **Esquiva** na direita; arraste a tela para girar a câmera; toque para pular a abertura.
+
 O Axé enche conforme você acerta os inimigos. Se a aflição do humano chegar ao máximo, a partida está perdida.
 
 <p align="center"><img src="docs/img/padilha-giro.jpg" width="640" alt="Saia da Maria Padilha balançando com física de molas"></p>
@@ -104,6 +109,7 @@ src/          TypeScript + three.js: renderização, animação, HUD e abertura
   models.ts     carrega os GLBs, controlador de animação, molas do tecido, piscar e flash de dano
   cutscene.ts   abertura cinematográfica
   forest.ts     floresta procedural
+  touch.ts      controles de toque (joystick e botões) para celular
 tools/        gerador procedural dos personagens (Node)
   gen/          esqueleto, formas, atlas UV, pintura, linguagem de animação, exportação GLB
   characters/   um arquivo por personagem: modelo, pintura e golpes

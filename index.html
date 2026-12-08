@@ -46,9 +46,28 @@
     @keyframes banner { 0% { opacity: 0; transform: scale(1.4); } 15% { opacity: 1; transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; } }
     #vignette { position: fixed; inset: 0; pointer-events: none; opacity: 0; box-shadow: inset 0 0 160px 40px rgba(200, 0, 0, .9); }
     .skip { position: fixed; bottom: 16px; right: 16px; font-size: 12px; opacity: .5; }
+    /* toque (celular) */
+    body.touch { touch-action: none; user-select: none; -webkit-user-select: none; }
+    body.touch #cards { touch-action: pan-y; }
+    .tpad { position: absolute; left: 4vw; bottom: 6vh; width: 130px; height: 130px; border-radius: 50%; pointer-events: auto; touch-action: none;
+      background: rgba(255, 255, 255, 0.08); border: 2px solid rgba(232, 181, 74, 0.45); display: grid; place-items: center; }
+    .tknob { width: 56px; height: 56px; border-radius: 50%; background: rgba(232, 181, 74, 0.55); box-shadow: 0 0 14px rgba(255, 74, 28, 0.6); }
+    .tbtns { position: absolute; right: 3vw; bottom: 5vh; display: grid; grid-template-columns: 74px 74px; gap: 12px; pointer-events: auto; }
+    .tbtn { width: 74px; height: 74px; border-radius: 50%; border: 2px solid var(--gold); color: var(--ink); font: 600 12px Cinzel, serif;
+      background: rgba(120, 10, 0, 0.55); touch-action: none; }
+    .tbtn.on { background: var(--fire); transform: scale(0.92); }
+    .b-special { background: rgba(160, 110, 0, 0.6); }
+    .b-dodge { background: rgba(30, 30, 60, 0.6); }
+    #rotate { display: none; }
+    @media (orientation: portrait) and (pointer: coarse) {
+      #rotate { display: flex; position: fixed; inset: 0; z-index: 99; background: #05070d; color: var(--gold); font: 600 22px Cinzel, serif;
+        align-items: center; justify-content: center; text-align: center; padding: 24px; }
+    }
+    @media (max-height: 500px) { .tpad { width: 110px; height: 110px; } .tbtn { width: 62px; height: 62px; } .tbtns { grid-template-columns: 62px 62px; } h1 { font-size: 34px; } h2 { font-size: 20px; } #cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; } .card { padding: 8px; } .card p { display: none; } .swatch { height: 18px; margin-bottom: 4px; } .card h3 { font-size: 14px; } }
   </style>
 </head>
 <body>
+  <div id="rotate">Gire o celular para jogar deitado ↻</div>
   <div id="app"></div>
   <div id="vignette"></div>
 
